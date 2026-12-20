@@ -25,7 +25,7 @@ One row = one customer who was (or will be) contacted in a promotional campaign.
 | `customer_segment` | string | New / Regular / VIP / Dormant |
 | **`responded`** | int (0/1) | **TARGET** — clicked and converted on the campaign |
 
-## Engineered features (created in `train_models.py`)
+## Engineered features (created in `train_models.ipynb`)
 
 | Feature | Definition |
 |---|---|
