@@ -8,7 +8,7 @@
 
 ---
 
-## The short version
+## Summary
 
 **The problem.** BrightCart sends promotions to huge customer lists. Most people ignore them, which wastes money and annoys customers.
 
