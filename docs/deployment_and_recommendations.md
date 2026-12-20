@@ -2,8 +2,8 @@
 
 ## Recommended rollout (simplest first)
 
-### Phase 1 — Batch scoring (start here)
-Before each campaign, run the saved pipeline over the current customer list and export a ranked table (`customer_id`, `response_probability`, decile). Marketing filters to the top N% the budget allows. This needs no infrastructure — a scheduled Python job writing a CSV or a Power BI dataset.
+### Phase 1 - Batch scoring (start here)
+Before each campaign, run the saved pipeline over the current customer list and export a ranked table (`customer_id`, `response_probability`, decile). Marketing filters to the top N% the budget allows. This needs no infrastructure - a scheduled Python job writing a CSV or a Power BI dataset.
 
 ```python
 import joblib, pandas as pd
@@ -17,10 +17,10 @@ customers.sort_values("response_probability", ascending=False)\
 
 *(To enable this, add `joblib.dump(best_pipe, "models/response_model.joblib")` to `train_models.ipynb`.)*
 
-### Phase 2 — On-demand API
+### Phase 2 - On-demand API
 Wrap the pipeline in a small FastAPI service so other systems (CRM, campaign tool) can request a score for one customer in real time. Containerise with Docker; deploy to any cloud run/app service.
 
-### Phase 3 — Monitoring & retraining
+### Phase 3 - Monitoring & retraining
 - **Input drift:** compare live feature distributions to training.
 - **Prediction drift:** watch the score distribution over time.
 - **Outcome tracking:** once responses land, compute realised precision/recall and **lift vs a contact-everyone baseline**.
@@ -31,7 +31,7 @@ Split the eligible list: a **treatment** group targeted by model score and a **c
 
 ## Business recommendations (from the analysis)
 1. **Target the top 2–3 deciles by score** instead of the whole list.
-2. **Prioritise recent engagers** — email click/open and recency are the dominant signals.
+2. **Prioritise recent engagers** - email click/open and recency are the dominant signals.
 3. **Always contact on the customer's preferred channel** (`channel_match` lifts response and costs nothing).
 4. **Reserve deeper discounts** for high-value, on-the-fence customers rather than discounting everyone.
 5. **Stand up an A/B test** to quantify savings before a full rollout.
