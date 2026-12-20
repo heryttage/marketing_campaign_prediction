@@ -1,4 +1,4 @@
-# Data Dictionary — Marketing Campaign
+# Data Dictionary - Marketing Campaign
 
 One row = one customer who was (or will be) contacted in a promotional campaign.
 
@@ -23,7 +23,7 @@ One row = one customer who was (or will be) contacted in a promotional campaign.
 | `region` | string | North / South / East / West |
 | `device` | string | Primary device: Mobile / Desktop / Tablet |
 | `customer_segment` | string | New / Regular / VIP / Dormant |
-| **`responded`** | int (0/1) | **TARGET** — clicked and converted on the campaign |
+| **`responded`** | int (0/1) | **TARGET** - clicked and converted on the campaign |
 
 ## Engineered features (created in `train_models.ipynb`)
 
