@@ -34,10 +34,10 @@
 | Model | ROC-AUC | Recall | Precision | Accuracy |
 |---|---|---|---|---|
 | **Logistic Regression** | **0.785** | **0.70** | 0.36 | 0.73 |
-| Random Forest | 0.770 | 0.29 | 0.45 | 0.81 |
-| XGBoost | 0.750 | 0.41 | 0.42 | 0.80 |
+| Random Forest | 0.771 | 0.56 | 0.41 | 0.78 |
+| XGBoost | 0.752 | 0.38 | 0.38 | 0.78 |
 
-*Why not pick the most accurate model?* Only 17% of customers respond, so a model that mostly says "no" looks accurate but finds few responders. ROC-AUC (ranking quality) and recall (responders found) match the business goal better.
+*Why not pick the most accurate model?* Only 17% of customers respond, so accuracy flatters models that say "no" often. The tree models score higher on accuracy (0.78) but find far fewer responders (56% and 38%, against 70%). ROC-AUC (ranking quality) and recall (responders found) match the business goal better.
 
 On the test set, the model found **76 of 109 real responders**, at the cost of 134 false alarms. That is a good trade when one extra email is cheap and a missed responder is lost revenue.
 
