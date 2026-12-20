@@ -43,7 +43,7 @@ On the test set, the model found **76 of 109 real responders**, at the cost of 1
 
 ---
 
-## For technical readers
+## How it was built
 
 - **Data:** 2,500 customers, 19 raw features plus 3 engineered ones (`channel_match`, `engagement_score`, `purchases_per_year_tenure`). Target `responded` is imbalanced (17.4% positive).
 - **Pipeline:** scikit-learn `Pipeline` + `ColumnTransformer` (imputation, one-hot encoding, scaling), so there is no train/test leakage.
