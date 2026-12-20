@@ -15,7 +15,7 @@ customers.sort_values("response_probability", ascending=False)\
          .to_csv("data/scored_list.csv", index=False)
 ```
 
-*(To enable this, add `joblib.dump(best_pipe, "models/response_model.joblib")` to `train_models.py`.)*
+*(To enable this, add `joblib.dump(best_pipe, "models/response_model.joblib")` to `train_models.ipynb`.)*
 
 ### Phase 2 — On-demand API
 Wrap the pipeline in a small FastAPI service so other systems (CRM, campaign tool) can request a score for one customer in real time. Containerise with Docker; deploy to any cloud run/app service.
